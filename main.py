@@ -79,14 +79,14 @@ def generate() -> None:
     print(f"Generated solutions for {solved} of {len(entries)} locks in {SOLUTIONS.relative_to(ROOT)}.")
 
 
-def main() -> None:
+def main(argv: list[str] | None = None, *, default_host: str = "127.0.0.1") -> None:
     parser = argparse.ArgumentParser(description="Generate and browse Gothic Remake lock solutions.")
     commands = parser.add_subparsers(dest="command")
     commands.add_parser("generate", help="Rebuild the solution catalog from data/all-locks.json.")
     serve = commands.add_parser("serve", help="Serve the catalog over HTTP.")
-    serve.add_argument("--host", default="127.0.0.1", help="Bind address (default: 127.0.0.1).")
+    serve.add_argument("--host", default=default_host, help="Bind address (default: %(default)s).")
     serve.add_argument("--port", type=int, default=8000)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     if args.command == "serve":
         if not SOLUTIONS.exists() or SOLUTIONS.stat().st_mtime_ns < LOCKS.stat().st_mtime_ns:
