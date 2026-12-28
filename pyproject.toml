@@ -1,0 +1,7 @@
+[project]
+name = "gothiclocks"
+version = "0.1.0"
+description = "Solve Gothic Locks without delay."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []

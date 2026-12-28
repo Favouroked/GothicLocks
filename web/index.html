@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gothic Remake Lock Solver</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <main>
+        <header class="page-header">
+            <p class="game-title">Gothic Remake</p>
+            <h1>Lock Solver</h1>
+        </header>
+
+        <div class="layout">
+            <section class="catalog" aria-label="Find a lock">
+                <form id="search-form" role="search">
+                    <label for="positions">Starting plate positions</label>
+                    <input id="positions" type="text" placeholder="0, 1, 2, 1, -3"
+                           aria-describedby="search-help" autocomplete="off" spellcheck="false">
+                    <p id="search-help">Enter the plate positions from left to right, using commas or spaces.</p>
+                </form>
+                <p class="result-count" id="result-count" role="status">Loading locks…</p>
+                <ul id="results" aria-label="Matching locks"></ul>
+            </section>
+
+            <section class="detail" id="detail" aria-labelledby="lock-title" hidden>
+                <header class="lock-header">
+                    <h2 id="lock-title"></h2>
+                    <p class="place"><span id="lock-place"></span> · Solution</p>
+                </header>
+                <section class="plate-section" aria-label="Lock simulation">
+                    <ol id="plates" aria-label="Lock plates"></ol>
+                    <div id="playback">
+                        <div class="playback">
+                            <button type="button" id="previous" aria-label="Previous move">Back</button>
+                            <div class="instruction" role="status">
+                                <p id="next-instruction"></p>
+                                <p id="step-status"></p>
+                            </div>
+                            <button type="button" id="next" aria-label="Next move">Next</button>
+                        </div>
+                        <button type="button" id="reset">Reset to start</button>
+                    </div>
+                </section>
+                <section class="solution" aria-labelledby="solution-title">
+                    <div class="solution-heading">
+                        <h3 id="solution-title">Solution</h3>
+                        <span id="move-count"></span>
+                    </div>
+                    <p id="solution-message" hidden></p>
+                    <ol id="moves"></ol>
+                </section>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
